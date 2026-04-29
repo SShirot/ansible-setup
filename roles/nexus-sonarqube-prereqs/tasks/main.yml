@@ -1,0 +1,12 @@
+---
+- name: Include OS-specific setup tasks
+  ansible.builtin.include_tasks: setup-RedHat.yml
+
+- name: Include Nexus/SonarQube prerequisite package tasks
+  ansible.builtin.include_tasks: install-prereqs.yml
+
+- name: Ensure PostgreSQL is enabled and started
+  ansible.builtin.systemd:
+    name: postgresql
+    enabled: true
+    state: started

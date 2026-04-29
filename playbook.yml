@@ -1,0 +1,22 @@
+---
+- name: build jenkins
+  hosts: jenkins
+  become: true
+  pre_tasks:
+    - name: Print the executing user
+      ansible.builtin.debug:
+        msg: "{{ lookup('env', 'USER') }} is who runs the playbook"
+  roles:
+    - common
+    - docker
+    - jenkins
+      
+- name: build nexus sonarqube
+  hosts: nexus-sonarqube
+  become: true
+  strategy: free
+  roles:
+    - common
+    - nexus-sonarqube-prereqs
+    - nexus
+    - sonarqube

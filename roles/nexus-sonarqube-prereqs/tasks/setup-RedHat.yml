@@ -1,0 +1,6 @@
+---
+- name: Ensure base package tools are present for RedHat
+  ansible.builtin.dnf:
+    name:
+      - dnf-plugins-core
+    state: present

@@ -1,0 +1,8 @@
+---
+- name: Install Jenkins runtime packages
+  ansible.builtin.dnf:
+    name:
+      - java-21-openjdk
+      - java-21-openjdk-devel
+      - jenkins
+    state: present

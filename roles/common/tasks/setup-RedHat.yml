@@ -1,0 +1,12 @@
+---
+- name: Install baseline package (common for all hosts)
+  ansible.builtin.dnf:
+    name:
+      - git
+      - firewalld
+      - python3-firewall
+      - unzip
+      - curl
+      - acl
+      - ca-certificates
+    state: present

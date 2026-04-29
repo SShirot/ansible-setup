@@ -1,0 +1,13 @@
+---
+- name: Include OS-specific setup tasks
+  ansible.builtin.include_tasks: setup-RedHat.yml
+
+- name: Include Docker runtime package tasks
+  ansible.builtin.include_tasks: install-docker.yml
+
+- name: Ensure Docker is enabled and started
+  ansible.builtin.systemd:
+    name: docker
+    enabled: true
+    state: started
+    daemon_reload: true
