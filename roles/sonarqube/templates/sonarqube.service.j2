@@ -3,12 +3,22 @@ Description=SonarQube
 After=network.target postgresql.service
 
 [Service]
-Type=forking
+Type=simple
 User={{ sonarqube_user }}
 Group={{ sonarqube_user }}
-ExecStart={{ sonarqube_home }}/bin/linux-x86-64/sonar.sh start
-ExecStop={{ sonarqube_home }}/bin/linux-x86-64/sonar.sh stop
+
+WorkingDirectory={{ sonarqube_home }}
+
+ExecStartPre=/usr/bin/test -x {{ sonarqube_java_home }}/bin/java
+
+ExecStart={{ sonarqube_home }}/bin/linux-x86-64/sonar.sh console
+
+Environment="JAVA_HOME={{ sonarqube_java_home }}"
+Environment="PATH={{ sonarqube_java_home }}/bin:/usr/bin"
+
 Restart=always
+RestartSec=10
+
 LimitNOFILE=131072
 LimitNPROC=8192
 

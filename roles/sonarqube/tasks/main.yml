@@ -1,18 +1,31 @@
 ---
 - name: Create SonarQube database user
-  become_user: postgres
   community.postgresql.postgresql_user:
     name: "{{ sonar_db_user }}"
     password: "{{ sonar_db_password }}"
-    state: present
+    login_user: postgres
+    login_password: "{{ postgres_password }}"
+    login_host: 127.0.0.1
+    port: 5432
+
+
+- name: Ensure sonar user password is correct
+  community.postgresql.postgresql_user:
+    name: "{{ sonar_db_user }}"
+    password: "{{ sonar_db_password }}"
+    role_attr_flags: LOGIN
+    login_user: postgres
+    login_password: "{{ postgres_password }}"
+    login_host: 127.0.0.1
 
 - name: Create SonarQube database
-  become_user: postgres
   community.postgresql.postgresql_db:
     name: "{{ sonar_db_name }}"
     owner: "{{ sonar_db_user }}"
-    state: present
-
+    login_user: postgres
+    login_password: "{{ postgres_password }}"
+    login_host: 127.0.0.1
+    
 - name: Ensure SonarQube service account exists
   ansible.builtin.user:
     name: "{{ sonarqube_user }}"

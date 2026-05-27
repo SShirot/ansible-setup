@@ -2,3 +2,4 @@
 sonarqube_home: /opt/sonarqube
 sonarqube_real_home: "/opt/sonarqube-{{ sonarqube_version }}"
 sonarqube_user: sonarqube
+sonarqube_java_home: /usr/lib/jvm/java-21-openjdk

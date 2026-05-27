@@ -2,7 +2,7 @@
 sonar_db_name: "sonarqube"
 sonar_db_user: "sonar"
 sonar_db_password: "{{ vault_sonar_db_password }}"
-
+postgres_password: "{{ vault_postgres_password }}"
 sonarqube_version: "26.3.0.120487"
 sonarqube_download_url: "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-26.3.0.120487.zip"
 

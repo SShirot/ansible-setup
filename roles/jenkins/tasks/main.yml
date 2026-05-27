@@ -26,6 +26,7 @@
         "insecure-registries" : ["{{ groups['nexus-sonarqube'][0] }}:8082"]
       }
   notify: Restart docker
+- meta: flush_handlers
 
 - name: Create systemd drop-in directory for Jenkins
   ansible.builtin.file:
